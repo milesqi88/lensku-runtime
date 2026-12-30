@@ -1,0 +1,15 @@
+# ⚠️ 真实的 profile 数据【不进 git】。
+#
+# 里面是你【本机的真实指纹】: canvas 哈希、WebGL renderer 字符串、屏幕分辨率、
+# 物理内存推出来的 jsHeapSizeLimit、CPU 并发数 —— 等于一张机器身份证。
+# 仓库一旦推到远端(哪怕是私有的), 这些就跟着走了。
+#
+# 而且它们【本来就是可再生的】: node tools/capture.js <name> 随时重抓, 比存着更可靠
+# (存久了必然过期 —— 换显示器、改缩放、升级浏览器都会漂)。
+#
+# 只提交结构与示例。
+*
+!.gitignore
+!README.md
+!_example/
+!_example/**

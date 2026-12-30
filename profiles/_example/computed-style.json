@@ -1,0 +1,27 @@
+{
+ "_说明": "真实文件有一千多项, 这里只留 10 项示意结构",
+ "values": {
+  "accentColor": "auto",
+  "additiveSymbols": "",
+  "alignContent": "normal",
+  "alignItems": "normal",
+  "alignSelf": "auto",
+  "alignmentBaseline": "auto",
+  "all": "",
+  "anchorName": "none",
+  "anchorScope": "none",
+  "animation": "none"
+ },
+ "order": [
+  "accent-color",
+  "align-content",
+  "align-items",
+  "align-self",
+  "alignment-baseline",
+  "anchor-name",
+  "anchor-scope",
+  "animation-composition",
+  "animation-delay",
+  "animation-direction"
+ ]
+}

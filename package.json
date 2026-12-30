@@ -1,0 +1,23 @@
+{
+  "name": "lensku-runtime",
+  "version": "0.1.0",
+  "description": "Node.js browser environment emulation & local script parity testing runtime (profile x target architecture)",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --allow-natives-syntax test/env-smoke.js",
+    "test:smoke": "node --allow-natives-syntax test/env-smoke.js",
+    "verify:local": "node --allow-natives-syntax examples/local-verify/run.js",
+    "verify:local:standard": "node examples/local-verify/run.js"
+  },
+  "engines": {
+    "node": ">=21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/milesqi88/lensku-runtime.git"
+  },
+  "homepage": "https://lensku.com/runtime/",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "MilesQi <hi@milesqi.com>",
+  "dependencies": {}
+}

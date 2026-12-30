@@ -1,0 +1,22 @@
+{
+ "appCodeName": "Mozilla",
+ "appName": "Netscape",
+ "appVersion": "5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+ "platform": "Win32",
+ "product": "Gecko",
+ "productSub": "20030107",
+ "vendor": "Google Inc.",
+ "vendorSub": "",
+ "language": "zh-CN",
+ "cookieEnabled": true,
+ "onLine": true,
+ "webdriver": false,
+ "doNotTrack": null,
+ "hardwareConcurrency": 8,
+ "maxTouchPoints": 0,
+ "pdfViewerEnabled": true,
+ "languages": [
+  "zh-CN"
+ ]
+}

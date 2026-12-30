@@ -1,0 +1,27 @@
+{
+ "_说明": "真实文件有近千项, 这里只留 10 项示意结构",
+ "own": [
+  "Object",
+  "Function",
+  "Array",
+  "Number",
+  "parseFloat",
+  "parseInt",
+  "Infinity",
+  "NaN",
+  "undefined",
+  "Boolean"
+ ],
+ "keys": [
+  "window",
+  "self",
+  "document",
+  "name",
+  "location",
+  "customElements",
+  "history",
+  "navigation",
+  "locationbar",
+  "menubar"
+ ]
+}

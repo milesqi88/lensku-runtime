@@ -1,0 +1,78 @@
+# Lensku Personal Use License 1.0
+
+Copyright (c) 2026 Miles Qi / Lensku (`https://lensku.com`). All rights reserved.
+
+> **Source Available Notice:** This license is a **Source Available** license and is **not** an OSI-approved Open Source license. Commercial, organizational, and standalone redistribution uses require a separate written license (`hi@milesqi.com`).
+
+---
+
+## 1. Scope and Definitions
+
+1. **"Licensor"** means Miles Qi, operating under the Lensku project brand (`https://lensku.com`).
+2. **"Licensed Work"** means only the original source code, scripts, tooling, documentation, and related materials authored by Licensor for which Licensor holds the independent right to grant this License, as distributed in a repository or release that includes this License.
+3. **"You"** means the individual or legal entity exercising permissions under this License.
+4. **"Organization"** means any company, corporation, partnership, association, government body, non-profit entity, academic or research institution, or other legal entity (other than an individual acting strictly in their personal capacity).
+5. **"Commercial Use"** includes, without limitation:
+   - any use by or on behalf of an Organization (including internal research, development, testing, QA, staging, or production, regardless of whether any product or service is sold externally);
+   - any freelance, contract, consulting, or paid client work performed by an individual;
+   - any revenue-generating, monetized, or profit-seeking project, product, or service (including SaaS, hosted APIs, data services, or paid automation); and
+   - any paid support, training, or deployment service centered on the Licensed Work.
+
+## 2. Grant of Personal Non-Commercial License
+
+Subject to the terms and conditions of this License, Licensor grants You — **solely if You are a natural person acting strictly in Your personal, non-commercial capacity** — a worldwide, non-exclusive, non-transferable, revocable, royalty-free license to:
+
+1. view and download the Licensed Work;
+2. compile, build, and execute the Licensed Work on devices You control; and
+3. modify the Licensed Work for Your own personal study, research, experimentation, and non-commercial hobby projects.
+
+## 3. Restrictions Requiring Separate Written Permission
+
+Without prior written permission or a separate commercial license from Licensor, You may **not**:
+
+1. **Organizational Use**: Use the Licensed Work as an Organization, or as an individual acting on behalf of, employed by, or contracted to an Organization (including internal R&D, testing, and production).
+2. **Commercial Use**: Use the Licensed Work for any Commercial Use as defined in Section 1.5.
+3. **Standalone Redistribution**: Distribute, publish, host, sublicense, or otherwise make available the Licensed Work, or any modified or derivative version of the Licensed Work, as a standalone product, executable, installer, package, container image, or hosted service — **including free distribution and distribution under a different name or brand**.
+
+## 4. Platform Source Forks vs. Standalone Product Distribution
+
+To support code inspection and community feedback without enabling unauthorized product redistribution:
+
+1. Creating a public source-code fork solely via a code hosting platform's native fork functionality (such as GitHub Fork) for personal non-commercial study, issue reproduction, or submitting pull requests back to the official repository is permitted.
+2. Any such fork **must** retain this License, all copyright notices, and attribution intact, and **must not** be packaged, branded, marketed, released, or distributed as a standalone product, binary release, installer, or service.
+3. Any third party accessing or using code from a fork remains bound by this License.
+
+## 5. Third-Party and Upstream Components
+
+1. The Licensed Work may interact with or run on top of Node.js, V8, Chromium DevTools Protocol (CDP), or other third-party software or libraries ("Third-Party Components").
+2. **This License applies exclusively to the Licensed Work** and does **not** restrict, override, or alter any rights or obligations under the licenses governing Third-Party Components.
+3. Third-Party Components remain governed by their respective licenses, as documented in `THIRD_PARTY_NOTICES.md`.
+
+## 6. Trademarks and Attribution
+
+1. You must preserve all copyright, patent, trademark, attribution, and license notices included in the Licensed Work.
+2. This License does not grant any trademark or branding rights in "Lensku", "Lensku Runtime", or the Lensku logo, except as strictly necessary to provide reasonable factual attribution.
+3. **Non-Affiliation Notice:** Lensku Runtime is an independent project and is **not** affiliated with, endorsed by, or sponsored by the OpenJS Foundation, Node.js, Google LLC, or the Chromium project.
+
+## 7. Commercial, Organizational, and Redistribution Licensing
+
+If You are an Organization, intend to use the Licensed Work for Commercial Use, or wish to distribute a modified or standalone version, please contact Licensor in advance to arrange a separate written license:
+
+- **Email**: `hi@milesqi.com`
+- **Website**: `https://lensku.com/license/`
+
+No fixed public pricing is established; licensing terms are agreed on a case-by-case basis.
+
+## 8. Termination
+
+Your rights under this License terminate automatically and immediately if You breach any of its terms. Upon termination, You must immediately cease all use and distribution of the Licensed Work and destroy all copies in Your possession or control (except to the extent separate rights apply to Third-Party Components under their own licenses).
+
+## 9. Disclaimer of Warranty and Limitation of Liability
+
+THE LICENSED WORK IS PROVIDED **"AS IS"**, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE LICENSED WORK OR THE USE OR OTHER DEALINGS IN THE LICENSED WORK.
+
+## 10. General
+
+If any provision of this License is held unenforceable, the remaining provisions remain in full force and effect. Any rights not expressly granted herein are reserved by Licensor.

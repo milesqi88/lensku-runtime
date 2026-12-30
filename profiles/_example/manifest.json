@@ -1,0 +1,29 @@
+{
+ "name": "_example",
+ "capturedAt": "2026-01-01T00:00:00.000Z",
+ "chromeVersion": "149.0.0.0",
+ "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+ "cdp": "http://localhost:9222",
+ "requires": {
+  "nodeFlags": []
+ },
+ "facts": {
+  "windowOwnCount": 980,
+  "windowKeysCount": 223,
+  "documentOwn": [
+   "location"
+  ],
+  "navigatorOwnCount": 0,
+  "navigatorProtoOwnCount": 36,
+  "computedStyleOwnCount": 1213,
+  "computedStyleKeysCount": 1204,
+  "computedStyleLength": 472,
+  "chromeKeys": [
+   "loadTimes",
+   "csi",
+   "app"
+  ]
+ },
+ "provenance": null,
+ "_说明": "这是【结构示例】, 数值不可直接使用。真实 profile 请自己抓: node tools/capture.js <name>"
+}

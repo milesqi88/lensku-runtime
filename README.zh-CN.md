@@ -1,0 +1,144 @@
+# Lensku Runtime
+
+> **基于 `node:vm` 的 Node.js 浏览器环境仿真与本地脚本行为对比框架** —— 采用 **`profile × target`** 双轴分离架构（底层基于内部 Loki 引擎内核）。
+
+[English README](./README.md) · [项目主页](https://lensku.com/runtime/) · [授权说明](https://lensku.com/license/) · [安全边界](./SECURITY.md)
+
+> **Source Available 声明：** 本项目采用 **Lensku Personal Use License 1.0**（**Source Available**，**不是** OSI 认证的 Open Source 许可）。个人非商业用途免费；组织使用、商业用途或独立再分发需另行取得书面授权（联系 `hi@milesqi.com`）。详见 [`LICENSE`](./LICENSE)。
+
+---
+
+## 核心特性
+
+- **零第三方 npm 运行时依赖**：完全基于 Node.js `>= 21` 内建模块（`node:vm`、`fs`、`path`、原生 `fetch` 与 `WebSocket`），克隆即可运行，无需 `npm install`。
+- **`profile × target` 双轴解耦**：
+  - **`profile`**（`profiles/<name>/`）：绑定浏览器构建与本机环境事实（`navigator`、`screen`、`window` 指标与描述符、`CSSStyleDeclaration` 清单、`plugins`、`performance.memory`、`webgl`、时区及可选 `provenance` 哈希）。
+  - **`target`**（`targets/<name>/`）：绑定单次运行上下文与目标配置（`location`、初始 `cookie`、`initialDom` 及可选后置补桩）。
+- **一等公民的 CDP 采集与漂移校验**：内置零依赖 `tools/capture.js` 与 `tools/verify.js`，从真实浏览器直接采集画像，并在分辨率、缩放或版本漂移时以非零退出码预警。
+- **高保真 Web IDL / DOM / BOM 语义**：
+  - 保留原生 `Error` 行为（`message`、`stack`、`instanceof` 及原生 `toString` 形态）
+  - `Navigator` 零自有属性、原型 getter 的 `Illegal invocation` 校验、本 realm 冻结 `navigator.languages`
+  - 对齐 Blink 的 `CSSStyleDeclaration`（驼峰自有属性 + `Proxy` 短横线具名属性 `in` 语义）
+  - 规范的 `iframe.contentWindow` 生命周期（插入前 `null`、挂载后 `[object Window]`、移除后恢复 `null`）
+  - 可选 `--allow-natives-syntax` 启用 `document.all` 的 `[[IsHTMLDDA]]` 语义（无该参数时自动平稳降级）
+  - `ZFinalize` 隐藏运行时内部符号，保持 `window` 自有属性与可枚举名单干净
+
+---
+
+## 3 分钟零外网本地验收
+
+无需联网、无需真实浏览器、无需 `npm install`，克隆后即可在 2 秒内完成全套本地校验：
+
+```bash
+git clone https://github.com/milesqi88/lensku-runtime.git
+cd lensku-runtime
+
+# 1. 运行核心环境冒烟回归测试
+npm test
+
+# 2. 运行 8 组纯合成浏览器特征对齐验收（启用 V8 natives 语法）
+npm run verify:local
+
+# 3. 验证标准 Node.js（不带 --allow-natives-syntax）下的平稳降级
+npm run verify:local:standard
+```
+
+---
+
+## 编程接口示例
+
+```js
+'use strict';
+
+const { runInRuntime } = require('./index.js');
+
+const result = runInRuntime({
+  code: `
+    window.__out__ = {
+      href: location.href,
+      navOwnCount: Object.getOwnPropertyNames(navigator).length,
+      bodyTag: document.body.tagName,
+      chromeKeys: Object.keys(window.chrome)
+    };
+  `,
+  config: {
+    profile: '_example',
+    target: '_example',
+    proxy: false,
+    print: false
+  },
+  pick: '__out__'
+});
+
+console.log(result);
+```
+
+[`index.js`](./index.js) 导出以下通用接口：
+
+- `createRuntimeCode(config, prelude)`：拼装浏览器仿真环境初始化源码。
+- `runInRuntime(options)`：创建 `node:vm` 上下文并执行目标脚本；脚本抛错时自动保留 `error.runtimeContext` 以便检查已写入状态。
+- `loadProfileAndTarget(config)`：按 `profile × target` 解析注入前置/后置代码与加载报告。
+
+---
+
+## 采集与对拍本机浏览器画像
+
+真实画像与 `target.json` 默认被 `.gitignore` 忽略，不应提交进版本库。
+
+```bash
+# 1. 启动带远程调试端口的本地 Chrome / Chromium
+chrome --remote-debugging-port=9222
+
+# 2. 从运行中的浏览器采集一份画像
+node tools/capture.js my-local-chrome
+
+# 3. 定期对拍，检查分辨率、缩放、版本或内存上限是否发生漂移
+node tools/verify.js my-local-chrome
+```
+
+详见 [`docs/profiles-and-targets.md`](./docs/profiles-and-targets.md)。
+
+---
+
+## 目录结构
+
+```text
+index.js                      公开 Node.js 模块入口
+src/
+  runner.js                   统一 node:vm 执行封装
+  LokiVm/
+    lokiVm.node.js            仿真环境拼装入口
+    loader.js                 profile × target 数据加载器
+    tools/                    内部辅助模块（safefunction / proxy / memory）
+    browser/                  DOM / BOM / Web API 桩与 HTMLElements/
+tools/
+  cdp.js                      零依赖 CDP 客户端（fetch + WebSocket）
+  fingerprint-probe.js        只读浏览器特征采集脚本
+  capture.js                  通过 CDP 抓取 profile
+  verify.js                   将本地 profile 与实时浏览器对拍
+profiles/_example/            纯合成画像示例（真实画像不入库）
+targets/_example/             纯合成 target 示例（真实 target.json 不入库）
+test/env-smoke.js             零外网核心回归测试
+examples/local-verify/        3 分钟零外网合成对齐验收示例
+docs/profiles-and-targets.md  双轴架构设计文档
+```
+
+---
+
+## 安全边界声明
+
+`node:vm` **不是**面向不可信恶意代码的安全隔离沙箱。请仅对受控脚本或在容器/虚拟机等操作系统级隔离环境中运行 Lensku Runtime。完整安全说明见 [`SECURITY.md`](./SECURITY.md)。
+
+---
+
+## 许可协议
+
+本项目采用 **Lensku Personal Use License 1.0**（**Source Available**）。详见 [`LICENSE`](./LICENSE)、[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 与 https://lensku.com/license/。
+
+组织使用、商业授权或独立再分发请联系 `hi@milesqi.com`。
+
+---
+
+## 开发说明
+
+本项目包含 AI 辅助开发。所有变更均经过真实编译与自动化测试验证。
