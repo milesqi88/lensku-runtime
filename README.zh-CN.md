@@ -14,9 +14,23 @@
 
 ---
 
-## 30 秒零依赖快速上手
+## 用 AI Agent 一键上手（推荐 · 点击右上角复制）
 
-仅需 **Node.js >= 21** —— **无需 `npm install`、无需联网、无需浏览器二进制**：
+使用 **Lensku Runtime** 最快的方式是直接交给你的 AI 编程助手（**Claude Code / Codex / Cursor / Antigravity**）。点击下面代码块右上角的**「复制」按钮**，粘贴发给 Agent，**无需 `npm install`**（Node.js >= 21）几秒钟就能跑起来：
+
+```text
+请先执行 `git clone https://github.com/milesqi88/lensku-runtime.git ./lensku-runtime`，然后阅读仓库内的 AGENTS.md 和 skills/lensku-runtime/SKILL.md。
+接着帮我完成零依赖本地验活（无需 npm install）：
+1. 运行 `node bin/lensku-runtime.js list --json` 查看可用画像；
+2. 运行 `node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOwn: Object.getOwnPropertyNames(navigator).length, body: document.body.tagName }" --pick __out__ --json`；
+3. 运行 `npm test && npm run verify:local` 确认回归与浏览器行为等价校验全部通过。
+汇报结果后，等待我发给你需要离线运行或补环境排查的 JS 脚本。
+```
+
+> 仓库内置 AI 规范：[`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
+
+<details>
+<summary><strong>手工命令行快速上手（零依赖 CLI）</strong></summary>
 
 ```bash
 git clone https://github.com/milesqi88/lensku-runtime.git
@@ -29,12 +43,7 @@ node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOw
 npm test && npm run verify:local
 ```
 
-## 配合 AI Agent 使用（Claude Code / Codex / Cursor / Antigravity）
-
-仓库内置 [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt) 与开箱即用的 Agent Skill（[`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)）。零依赖 CLI（`bin/lensku-runtime.js`）支持 `-e`、标准输入 `-`、`--pick`、`--expr`、`--proxy` 与 `--json` 结构化输出（脚本抛错时也会自动保留已写入的 `partialCookie`）。
-
-> **直接发给你的 AI 编程助手：**  
-> *"阅读 `lensku-runtime` 根目录的 `AGENTS.md`，用 `node bin/lensku-runtime.js run sample.js --proxy --print` 试跑这段脚本，找出缺失的 Web API，最后用 `--pick __out__ --json` 验证输出。"*
+</details>
 
 ---
 

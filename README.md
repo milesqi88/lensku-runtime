@@ -14,9 +14,23 @@
 
 ---
 
-## 30-Second Zero-Dependency Quick Start
+## Start with Your AI Agent (Recommended — 1-Click Copy)
 
-Requires **Node.js >= 21** — **no `npm install`, no network, no browser binary required**:
+The fastest way to use **Lensku Runtime** is through your AI coding agent (**Claude Code, Codex, Cursor, or Antigravity**). Click the **Copy** icon in the top-right corner of the box below and paste it directly into your agent — **zero `npm install` required** (Node.js >= 21):
+
+```text
+Clone https://github.com/milesqi88/lensku-runtime.git into ./lensku-runtime and read its AGENTS.md and skills/lensku-runtime/SKILL.md.
+Then verify the zero-dependency runtime locally (no npm install required):
+1. Run `node bin/lensku-runtime.js list --json`.
+2. Run `node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOwn: Object.getOwnPropertyNames(navigator).length, body: document.body.tagName }" --pick __out__ --json`.
+3. Run `npm test && npm run verify:local` to confirm browser-parity checks pass.
+Report the output and wait for the JavaScript file I want to execute or debug in this runtime.
+```
+
+> Built-in agent files: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
+
+<details>
+<summary><strong>Manual Quick Start (Zero-Dependency CLI)</strong></summary>
 
 ```bash
 git clone https://github.com/milesqi88/lensku-runtime.git
@@ -29,12 +43,7 @@ node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOw
 npm test && npm run verify:local
 ```
 
-## Use with AI Agents (Claude Code / Codex / Cursor / Antigravity)
-
-Lensku Runtime ships [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), and a ready-to-use Agent Skill ([`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)). Its zero-dependency CLI (`bin/lensku-runtime.js`) supports `-e`, stdin `-`, `--pick`, `--expr`, `--proxy`, and `--json` output (including `partialCookie` recovery on script exceptions).
-
-> **Copy-paste starter prompt for your coding agent:**  
-> *"Read `AGENTS.md` in `lensku-runtime`. Run `sample.js` with `node bin/lensku-runtime.js run sample.js --proxy --print`, identify any missing Web APIs, and verify the final extracted output with `--pick __out__ --json`."*
+</details>
 
 ---
 
