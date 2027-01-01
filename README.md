@@ -27,7 +27,7 @@ Then verify the zero-dependency runtime locally (no npm install required):
 Report the output and wait for the JavaScript file I want to execute or debug in this runtime.
 ```
 
-> Built-in agent files: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
+> Built-in agent files: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`docs/ai-reference.md`](docs/ai-reference.md) ([online `.txt`](https://lensku.com/llms/runtime.txt)) · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
 
 <details>
 <summary><strong>Manual Quick Start (Zero-Dependency CLI)</strong></summary>
@@ -137,7 +137,12 @@ node tools/capture.js my-local-chrome
 node tools/verify.js my-local-chrome
 ```
 
-See [`docs/profiles-and-targets.md`](./docs/profiles-and-targets.md) for schema details, `provenance` hash checks, and `manifest.requires.nodeFlags`.
+See [`docs/README.md`](./docs/README.md) for the full documentation suite:
+- [`docs/architecture.md`](./docs/architecture.md) ([中文](./docs/architecture.zh-CN.md)) — `profile × target` architecture, 7-stage bootstrap pipeline, `ZFinalize`, and `node:vm` security boundaries
+- [`docs/webidl-parity-and-tracing.md`](./docs/webidl-parity-and-tracing.md) ([中文](./docs/webidl-parity-and-tracing.zh-CN.md)) — Web IDL / DOM / BOM / CSSOM parity matrix, Proxy missing-API tracing, and Wave 1 boundaries
+- [`docs/cli-api-and-cdp.md`](./docs/cli-api-and-cdp.md) ([中文](./docs/cli-api-and-cdp.zh-CN.md)) — Zero-dependency CLI, `index.js` API, CDP capture/verify workflow, and troubleshooting
+- [`docs/ai-reference.md`](./docs/ai-reference.md) — Single-file AI agent reference (also served at https://lensku.com/llms/runtime.txt)
+- [`docs/profiles-and-targets.md`](./docs/profiles-and-targets.md) — Concise `profile × target` schema and `provenance` overview
 
 ---
 

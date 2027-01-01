@@ -13,6 +13,8 @@
 - `npm test && npm run verify:local` — Run full offline smoke + 8-group browser-parity verification (< 2s)
 
 ## Key Files
+- `docs/ai-reference.md` — Complete single-file AI technical reference (also published at https://lensku.com/llms/runtime.txt)
+- `docs/README.md` — Index of EN & ZH deep technical guides (architecture, Web IDL parity & tracing, CLI/API/CDP)
 - `AGENTS.md` — Full AI agent operating instructions
 - `skills/lensku-runtime/SKILL.md` — Ready-to-install Agent Skill
 - `index.js` — Programmatic API (`runInRuntime`, `createRuntimeCode`, `loadProfileAndTarget`)

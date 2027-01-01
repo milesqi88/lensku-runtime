@@ -27,7 +27,7 @@
 汇报结果后，等待我发给你需要离线运行或补环境排查的 JS 脚本。
 ```
 
-> 仓库内置 AI 规范：[`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
+> 仓库内置 AI 规范：[`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`docs/ai-reference.md`](docs/ai-reference.md)（[在线纯文本](https://lensku.com/llms/runtime.txt)） · [`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)
 
 <details>
 <summary><strong>手工命令行快速上手（零依赖 CLI）</strong></summary>
@@ -135,7 +135,12 @@ node tools/capture.js my-local-chrome
 node tools/verify.js my-local-chrome
 ```
 
-详见 [`docs/profiles-and-targets.md`](./docs/profiles-and-targets.md)。
+完整深度技术文档见 [`docs/README.md`](./docs/README.md)：
+- [`docs/architecture.zh-CN.md`](./docs/architecture.zh-CN.md)（[EN](./docs/architecture.md)）—— `profile × target` 双轴架构、七阶段拼装收口管线、`ZFinalize` 与 `node:vm` 安全边界
+- [`docs/webidl-parity-and-tracing.zh-CN.md`](./docs/webidl-parity-and-tracing.zh-CN.md)（[EN](./docs/webidl-parity-and-tracing.md)）—— Web IDL / DOM / BOM / CSSOM 仿真清单、Proxy 缺口追踪与 Wave 1 边界
+- [`docs/cli-api-and-cdp.zh-CN.md`](./docs/cli-api-and-cdp.zh-CN.md)（[EN](./docs/cli-api-and-cdp.md)）—— 零依赖 CLI、`index.js` 编程接口、CDP 画像采集/漂移校验与排错手册
+- [`docs/ai-reference.md`](./docs/ai-reference.md) —— AI Agent 专用单文件参考手册（官网纯文本：https://lensku.com/llms/runtime.txt）
+- [`docs/profiles-and-targets.md`](./docs/profiles-and-targets.md) —— `profile × target` 数据模型速览
 
 ---
 
