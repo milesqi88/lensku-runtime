@@ -14,6 +14,30 @@
 
 ---
 
+## 30 秒零依赖快速上手
+
+仅需 **Node.js >= 21** —— **无需 `npm install`、无需联网、无需浏览器二进制**：
+
+```bash
+git clone https://github.com/milesqi88/lensku-runtime.git
+cd lensku-runtime
+
+# 1. 直接用 CLI 在仿真浏览器环境里跑一段 JS，并输出结构化 JSON 结果
+node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOwn: Object.getOwnPropertyNames(navigator).length, body: document.body.tagName }" --pick __out__ --json
+
+# 2. 运行核心回归 + CLI 测试 + 8 组浏览器行为等价校验（< 2 秒）
+npm test && npm run verify:local
+```
+
+## 配合 AI Agent 使用（Claude Code / Codex / Cursor / Antigravity）
+
+仓库内置 [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt) 与开箱即用的 Agent Skill（[`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)）。零依赖 CLI（`bin/lensku-runtime.js`）支持 `-e`、标准输入 `-`、`--pick`、`--expr`、`--proxy` 与 `--json` 结构化输出（脚本抛错时也会自动保留已写入的 `partialCookie`）。
+
+> **直接发给你的 AI 编程助手：**  
+> *"阅读 `lensku-runtime` 根目录的 `AGENTS.md`，用 `node bin/lensku-runtime.js run sample.js --proxy --print` 试跑这段脚本，找出缺失的 Web API，最后用 `--pick __out__ --json` 验证输出。"*
+
+---
+
 ## 核心特性
 
 - **零第三方 npm 运行时依赖**：完全基于 Node.js `>= 21` 内建模块（`node:vm`、`fs`、`path`、原生 `fetch` 与 `WebSocket`），克隆即可运行，无需 `npm install`。

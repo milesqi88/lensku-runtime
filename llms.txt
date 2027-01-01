@@ -1,0 +1,19 @@
+# Lensku Runtime
+
+> Apache-2.0 zero-dependency Node.js (>= 21) local browser environment emulation & script parity testing runtime (`profile x target` architecture over `node:vm`).
+
+- Website: https://lensku.com/runtime/
+- Repository: https://github.com/milesqi88/lensku-runtime
+- License: Apache-2.0
+
+## Zero-Install Quick Start
+- `node bin/lensku-runtime.js list --json` — List available profiles and targets
+- `node bin/lensku-runtime.js run -e "<js>" --pick <key> --json` — Run JS in emulated browser environment
+- `node bin/lensku-runtime.js run <file.js|-> --expr "<expr>" --json` — Run file or stdin and extract expression
+- `npm test && npm run verify:local` — Run full offline smoke + 8-group browser-parity verification (< 2s)
+
+## Key Files
+- `AGENTS.md` — Full AI agent operating instructions
+- `skills/lensku-runtime/SKILL.md` — Ready-to-install Agent Skill
+- `index.js` — Programmatic API (`runInRuntime`, `createRuntimeCode`, `loadProfileAndTarget`)
+- `bin/lensku-runtime.js` — Zero-dependency CLI

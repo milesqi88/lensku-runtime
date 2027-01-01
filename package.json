@@ -4,10 +4,12 @@
   "description": "Node.js browser environment emulation & local script parity testing runtime (profile x target architecture)",
   "main": "index.js",
   "scripts": {
-    "test": "node --allow-natives-syntax test/env-smoke.js",
+    "test": "node --allow-natives-syntax test/env-smoke.js && node test/cli-smoke.js",
     "test:smoke": "node --allow-natives-syntax test/env-smoke.js",
     "verify:local": "node --allow-natives-syntax examples/local-verify/run.js",
-    "verify:local:standard": "node examples/local-verify/run.js"
+    "verify:local:standard": "node examples/local-verify/run.js",
+    "cli": "node bin/lensku-runtime.js",
+    "test:cli": "node test/cli-smoke.js"
   },
   "engines": {
     "node": ">=21"
@@ -19,5 +21,8 @@
   "homepage": "https://lensku.com/runtime/",
   "license": "Apache-2.0",
   "author": "MilesQi <hi@milesqi.com>",
-  "dependencies": {}
+  "dependencies": {},
+  "bin": {
+    "lensku-runtime": "./bin/lensku-runtime.js"
+  }
 }

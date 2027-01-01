@@ -14,6 +14,30 @@
 
 ---
 
+## 30-Second Zero-Dependency Quick Start
+
+Requires **Node.js >= 21** — **no `npm install`, no network, no browser binary required**:
+
+```bash
+git clone https://github.com/milesqi88/lensku-runtime.git
+cd lensku-runtime
+
+# 1. Execute browser-targeted JS directly from the CLI and inspect structured JSON output
+node bin/lensku-runtime.js run -e "window.__out__ = { href: location.href, navOwn: Object.getOwnPropertyNames(navigator).length, body: document.body.tagName }" --pick __out__ --json
+
+# 2. Run core smoke + CLI tests + 8-group browser-parity verification (< 2s)
+npm test && npm run verify:local
+```
+
+## Use with AI Agents (Claude Code / Codex / Cursor / Antigravity)
+
+Lensku Runtime ships [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), and a ready-to-use Agent Skill ([`skills/lensku-runtime/SKILL.md`](skills/lensku-runtime/SKILL.md)). Its zero-dependency CLI (`bin/lensku-runtime.js`) supports `-e`, stdin `-`, `--pick`, `--expr`, `--proxy`, and `--json` output (including `partialCookie` recovery on script exceptions).
+
+> **Copy-paste starter prompt for your coding agent:**  
+> *"Read `AGENTS.md` in `lensku-runtime`. Run `sample.js` with `node bin/lensku-runtime.js run sample.js --proxy --print`, identify any missing Web APIs, and verify the final extracted output with `--pick __out__ --json`."*
+
+---
+
 ## Highlights
 
 - **Zero Third-Party npm Dependencies**: Runs purely on Node.js `>= 21` built-in APIs (`node:vm`, `fs`, `path`, native `fetch`, and `WebSocket`). No `npm install` required.
