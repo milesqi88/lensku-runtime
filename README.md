@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://lensku.com/runtime/">
+    <img src="https://raw.githubusercontent.com/milesqi88/lensku/main/brand/banners/social-preview-runtime-1280x640.png" alt="Lensku Runtime" width="100%" />
+  </a>
+</p>
+
 # Lensku Runtime
 
 > **Node.js Browser Environment Emulation & Local Script Parity Testing Runtime** — powered by a decoupled **`profile × target`** architecture over `node:vm` (internal Loki engine core).

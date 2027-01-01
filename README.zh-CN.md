@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://lensku.com/runtime/">
+    <img src="https://raw.githubusercontent.com/milesqi88/lensku/main/brand/banners/social-preview-runtime-1280x640.png" alt="Lensku Runtime" width="100%" />
+  </a>
+</p>
+
 # Lensku Runtime
 
 > **基于 `node:vm` 的 Node.js 浏览器环境仿真与本地脚本行为对比框架** —— 采用 **`profile × target`** 双轴分离架构（底层基于内部 Loki 引擎内核）。
