@@ -11,4 +11,4 @@ Lensku Runtime runs directly on standard Node.js built-in modules (`vm`, `fs`, `
 
 ## Authorship Boundary
 
-All JavaScript modules, profile/target schemas, CDP probe utilities, verification examples, and documentation in this repository are original works governed by `LICENSE` (**Lensku Personal Use License 1.0**, Source Available).
+All JavaScript modules, profile/target schemas, CDP probe utilities, verification examples, and documentation in this repository are original works licensed under the **Apache License 2.0** (`LICENSE` and `NOTICE`).

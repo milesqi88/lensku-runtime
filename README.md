@@ -4,7 +4,7 @@
 
 [中文文档 (README.zh-CN.md)](./README.zh-CN.md) · [Homepage](https://lensku.com/runtime/) · [License Policy](https://lensku.com/license/) · [Security Policy](./SECURITY.md)
 
-> **Source Available Notice:** Lensku Runtime is licensed under the **Lensku Personal Use License 1.0** (**Source Available**, not an OSI-approved Open Source license). Free for personal non-commercial use; organizational, commercial, or standalone redistribution requires a separate written license (`hi@milesqi.com`). See [`LICENSE`](./LICENSE).
+> **Open Source — Apache License 2.0:** Lensku Runtime is open-source software licensed under the **Apache License 2.0** ([`LICENSE`](./LICENSE) · [`NOTICE`](./NOTICE)) — free for personal and commercial use, modification, and distribution. The `Lensku` name and logo remain trademarks of Miles Qi / Lensku (Apache-2.0 Section 6).
 
 ---
 
@@ -135,9 +135,9 @@ docs/profiles-and-targets.md  Architecture guide
 
 ## License
 
-Licensed under the **Lensku Personal Use License 1.0** (**Source Available**). See [`LICENSE`](./LICENSE), [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md), and https://lensku.com/license/.
+Licensed under the **Apache License 2.0** (OSI-approved Open Source). See [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md), and https://lensku.com/license/.
 
-For organizational, commercial, or redistribution licensing, contact `hi@milesqi.com`.
+For commercial support or custom engineering inquiries, contact `hi@milesqi.com`.
 
 ---
 

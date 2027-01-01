@@ -17,7 +17,7 @@
     "url": "git+https://github.com/milesqi88/lensku-runtime.git"
   },
   "homepage": "https://lensku.com/runtime/",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
   "author": "MilesQi <hi@milesqi.com>",
   "dependencies": {}
 }

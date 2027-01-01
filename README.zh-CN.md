@@ -4,7 +4,7 @@
 
 [English README](./README.md) · [项目主页](https://lensku.com/runtime/) · [授权说明](https://lensku.com/license/) · [安全边界](./SECURITY.md)
 
-> **Source Available 声明：** 本项目采用 **Lensku Personal Use License 1.0**（**Source Available**，**不是** OSI 认证的 Open Source 许可）。个人非商业用途免费；组织使用、商业用途或独立再分发需另行取得书面授权（联系 `hi@milesqi.com`）。详见 [`LICENSE`](./LICENSE)。
+> **开源许可 — Apache License 2.0：** 本项目采用 **Apache License 2.0**（[`LICENSE`](./LICENSE) · [`NOTICE`](./NOTICE)）开源，个人与商业用途均可免费使用、修改与分发。`Lensku` 名称与图标商标权归 Miles Qi / Lensku 保留（Apache-2.0 第 6 条）。
 
 ---
 
@@ -133,9 +133,9 @@ docs/profiles-and-targets.md  双轴架构设计文档
 
 ## 许可协议
 
-本项目采用 **Lensku Personal Use License 1.0**（**Source Available**）。详见 [`LICENSE`](./LICENSE)、[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 与 https://lensku.com/license/。
+本项目采用 **Apache License 2.0**（OSI 认证开源协议）。详见 [`LICENSE`](./LICENSE)、[`NOTICE`](./NOTICE)、[`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) 与 https://lensku.com/license/。
 
-组织使用、商业授权或独立再分发请联系 `hi@milesqi.com`。
+商业支持或定制合作请联系 `hi@milesqi.com`。
 
 ---
 
